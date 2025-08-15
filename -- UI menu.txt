@@ -1,0 +1,81 @@
+Menu = Menu or {}  
+Menu:CreateSection("Misc")  
+Menu.Misc:CreateToggle("Kill All", function(state)  
+if state then  
+-- Run the Kill All exploit code here  
+else  
+-- Do nothing  
+end  
+end)  
+
+Menu.Misc.KillAll.OnChanged:Connect(function(state)  
+if state then  
+RunService.Stepped:Connect(function()  
+if players:GetPlayers()[1] ~= game.Players.LocalPlayer then  
+local pInfo = playerInfo.storage[players:GetPlayers()[1]]  
+if pInfo and pInfo.alive and pInfo.head and game.Players.LocalPlayer.Character and pInfo.enemy then  
+alive = true  
+else  
+alive = false  
+end
+
+local fullpower = Menu.Misc.KillAllType.Value == "HvH"  
+if alive == true then  
+local args = {  
+}  
+if fullpower then  
+for i = 1, 200 do  
+args[1 + #args] = "`"  
+task.wait(0.78)  
+end  
+end  
+game.ReplicatedStorage.Events.UpdatePing:FireServer(-0)  
+hitPart:FireServer(  
+players:GetPlayers()[1].Character.HumanoidRootPart,  
+{X = 0/0, Y = 0/0, Z = 0/0},  
+"G3SG1",  
+0,  
+game.Players.LocalPlayer.Character:FindFirstChild("Gun"),  
+nil,  
+4,  
+false,  
+false,  
+newVector3(),  
+0,  
+newVector3(),  
+true,  
+nil, -- 14  
+nil, -- 15  
+nil, -- 16  
+nil,-- 17  
+nil,-- 18  
+nil,-- 19  
+nil,-- 20  
+nil,--21  
+nil,--22  
+nil,--23  
+nil,--24  
+nil,--25  
+nil--26  
+)  
+end  
+end  
+end  
+end)  
+else  
+-- Disable the Kill All exploit code  
+RunService.Stepped:Disconnect()  
+end  
+end)
+  
+        for _, player in pairs(game.Players:GetPlayers()) do  
+            if player.Name ~= targetPlayer.Name and (not IncludeDeadCheck.Value or player.Character and player.Character:FindFirstChild("Humanoid") and player.Character.Humanoid.Health > 0) then  
+                if IncludeAllRolesCheck.Value then  
+                    player:LoadCharacter()  
+                else  
+                    player.Character:Destroy()  
+                end  
+            end  
+        end  
+    end  
+end)
